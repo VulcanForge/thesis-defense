@@ -1,6 +1,24 @@
 \documentclass[10pt]{beamer}
-\usepackage{mathrsfs}
+
+\usepackage{os-standard}
+\usepackage{os-function-field}
+\usepackage{tikz}
 \usetheme{Boadilla}
+
+\usetikzlibrary{decorations.markings}
+
+\makeatletter
+\NewCommandCopy\@@pmod\pmod
+\DeclareRobustCommand{\pmod}{\@ifstar\@pmods\@@pmod}
+\def\@pmods#1{\mkern4mu({\operator@font mod}\mkern 6mu#1)}
+\makeatother
+
+\newcommand\unfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
 
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}[frame number]
@@ -12,174 +30,286 @@
 \date{}
 
 \begin{document}
-
-% Planned talk: 24 minutes, with 1 minute of buffer.
-
-% Motivation and setup: 3 minutes.
 \begin{frame}
     \titlepage
 \end{frame}
 
-\begin{frame}{The Integers and the Polynomial Ring over a Finite Field}
+\begin{frame}{$\ZZ$ vs. $\Fqt$}
     Let $q$ be a prime power.
-    The theory of the integers $\mathbb{Z}$ is mirrored by the theory of the polynomial ring $\mathbb{F}_q[t]$.
+    The theory of the integers $\ZZ$ is mirrored by the theory of the polynomial ring $\Fqt$.
     
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabular}{c|c}
-        $\mathbb{Z}$ & $\mathbb{F}_q[t]$ \\
-        \hline
-        Positive integers $\mathbb{Z}^+$ & Monic polynomials $\mathcal{M}$ \\
-        \hline
-        Primes $\mathbb{P}$ & Monic irreducible polynomials $\mathcal{P}$ \\
-        \hline
-        Unique factorization into primes & Unique factorization into monic\\
-        and a unit in $\{-1,1\}$ & irreducibles and a unit in $\mathbb{F}_q^*$ \\
-        \hline
-        $\displaystyle \Omega(u \cdot p_1^{e_1} \cdots p_r^{e_r}) = e_1 + \dots + e_r$ & $\displaystyle \Omega(u \cdot P_1^{e_1} \cdots P_r^{e_r}) = e_1 + \dots + e_r$ \\
-        \hline
-        $\displaystyle \mathfrak{W}_k(x) = \Big\lvert \{1 \leq m \leq x : \Omega(m) = k\} \Big\rvert$ & $\displaystyle \mathfrak{W}_k(n) = \Big\lvert \{F \in \mathcal{M}_n : \Omega(F) = k\} \Big\rvert$ \\
-        & (where $\mathcal{M}_n = \{F \in \mathcal{M} : \mathrm{ord}(F) = n\}$) \\
-        \hline
-        $\displaystyle \mathfrak{S}_x(z) = \sum_{1 \leq m \leq x} z^{\Omega(m)}$ & $\displaystyle \mathfrak{S}_n(z) = \sum_{F \in \mathcal{M}_n} z^{\Omega(F)}$
+    \begin{center}
+	    \begin{tabular}{c|c}
+	        $\ZZ$ & $\Fqt$ \\
+	        \hline
+	        Positive integers $\ZZ^+$ & Monic polynomials $\MCM$ \\
+	        \hline
+	        Primes $\PP$ & Monic irreducible polynomials $\MCP$ \\
+	        \hline
+	        Unique factorization into primes & Unique factorization into monic\\
+	        and a unit in $\{-1,1\}$ & irreducibles and a unit in $\FF_q^*$ \\
+	        \hline
+	        $\displaystyle \Omega(u \cdot p_1^{e_1} \cdots p_r^{e_r}) = e_1 + \dots + e_r$ & $\displaystyle \Omega(u \cdot P_1^{e_1} \cdots P_r^{e_r}) = e_1 + \dots + e_r$
     \end{tabular}
+    \end{center}
 \end{frame}
 
-\begin{frame}{Previous Results}
+\begin{frame}{$\RR$ vs. $\K$}
+    The theory of the real numbers $\RR$ is mirrored by the theory of the theory of the field $\K$ of Laurent series in $t^{-1}$ over $\FF_q$:
+    \[ \K := \left\{\sum_{-\infty < j \leq n} \alpha_j t^j : n \in \ZZ, \ \alpha_j \in \FF_q, \ \alpha_n \neq 0\right\} \cup \{0\}. \]
+    
+    \begin{center}
+	    \begin{tabular}{c|c}
+	        $\RR$ & $\K$ \\
+	        \hline
+	        $\log \lvert x \rvert$ & $\ord \alpha = n$ \\
+	        \hline
+	        $\lvert x \rvert$ & $\lvert \alpha \rvert = q^{\ord \alpha}$ \\
+	        \hline
+	        Additive character & Additive character \\
+	        $\displaystyle e(x) = \exp(2 \pi i x)$ & $\displaystyle e(\alpha) = \exp\left(\frac{2 \pi i}{p} \tr\left(\alpha_{-1}\right)\right)$
+	    \end{tabular}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Previous Results in $\ZZ$}
+    \begin{definition}
+        For $k,n,x \geq 1$, $k,n \in \ZZ$, $z \in \CC$, define
+        \begin{align*}
+            \MFW_k(x) &:= \Big\lvert \{1 \leq m \leq x : \Omega(m) = k\} \Big\rvert \quad \textrm{and} \\
+            \MFS_x(z) &:= \sum_{1 \leq m \leq x} z^{\Omega(m)} = \sum_{k = 1}^\infty \MFW_k(x) z^k.
+        \end{align*}
+    \end{definition}
     \begin{itemize}
-        \item \textbf{Landau (1909).} For $k \geq 1$,
-        \[ \mathfrak{W}_k(x) \sim \frac{x (\log\log x)^{k - 1}}{(k - 1)! \log x} \quad (x \to \infty). \]
-        \item \textbf{Selberg (1954).} Estimated $\mathfrak{S}_x(z)$ for $\lvert z \rvert < 2$ with error term smaller by a factor of $\log x$.
-        Estimated $\mathfrak{W}_k(x)$ for $1 \leq k < 2 \log \log x$ with error terms smaller by a factor of $\log x$.
-        \item \textbf{Delange (1971).} Improved Selberg's estimates for $\mathfrak{S}_x(z)$ and $\mathfrak{W}_k(x)$ by converting to asymptotic series with error term smaller by a factor of $(\log x)^N$.
-        \item \textbf{Car (1982), Warlimont (1993).} Derived $\mathbb{F}_q[t]$-analogues of Landau's and Selberg's estimates for $\mathfrak{S}_n(z)$ and $\mathfrak{W}_k(n)$.
+        \item \textbf{Landau (1909).} For $k \geq 1$, $\displaystyle \MFW_k(x) \sim \frac{x (\log\log x)^{k - 1}}{(k - 1)! \log x} \quad (x \to \infty)$.
+        \item \textbf{Selberg (1954).} Estimated $\MFS_x(z)$ and consequently $\MFW_k(x)$ with explicit error terms for $\lvert z \rvert < 2$ and $1 \leq k < 2 \log \log x$.
+        \item \textbf{Delange (1971).} Estimated $\MFS_x(z)$ and consequently $\MFW_k(x)$ via asymptotic series with better explicit error terms for $\lvert z \rvert < 2$ and $\MFW_k(x)$ for $1 \leq k < 2 \log \log x$.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Applying Delange's Method to Estimate $\mathfrak{S}_n(z)$}
+\begin{frame}{Previous Results in $\Fqt$}
+    For convenience, denote by $\MCM_n$ the set of monic polynomials of order $n$.
+    
+    \begin{definition}
+        For $k,n \in \ZZ^+$ and $z \in \CC$, define
+        \begin{align*}
+            \MFW_k(n) &:= \Big\lvert \{F \in \MCM_n : \Omega(F) = k\} \Big\rvert \quad \textrm{and}\\
+            \MFS_n(z) &:= \sum_{F \in \MCM_n} z^{\Omega(F)} = \sum_{k = 1}^\infty \MFW_k(n) z^k.
+        \end{align*}
+    \end{definition}
+    
+    \begin{itemize}
+        \item \textbf{Car (1982).} For $k \geq 1$, $\displaystyle \MFW_k(n) \sim \frac{q^n (\log n)^{k - 1}}{(k - 1)! n}$.
+        \item \textbf{Warlimont (1993)/Datta (2023).} Estimated $\MFS_n(z)$ and consequently $\MFW_k(n)$ with explicit error terms for $\lvert z \rvert < q$ and $1 \leq k < q \log \log x$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Applying Delange's Method to Estimate $\MFS_n(z)$}
+    Recall that $\displaystyle \MFS_n(z) = \sum_{F \in \MCM_n} z^{\Omega(F)}$.
+    
     \begin{theorem}
-        For $N \geq 0$ and $0 < Z < q$, uniformly for $n \geq 1$ and $\lvert z \rvert \leq Z$,
-        \[ \mathfrak{S}_n(z) = q^n n^{z - 1} \left(\sum_{j = 0}^N \frac{\mathfrak{d}_j(z)}{n^j} + O_{N,q,Z}\left(\frac{1}{n^{N + 1}}\right)\right) \]
-        for a certain sequence of functions $\mathfrak{d}_j(z)$ holomorphic where $\lvert z \rvert < q$.
+        For $N \geq 0$ and $0 < Z < q^{\frac{1}{2}}$, uniformly for $n \geq 1$ and $\lvert z \rvert \leq Z$,
+        \[ \MFS_n(z) = q^n n^{z - 1} \left(\sum_{j = 0}^N \frac{\MFd_j(z)}{n^j} + O_{N,q}\left(\frac{1}{n^{N + 1}}\right)\right) \]
+        for a certain sequence of functions $\MFd_j(z)$ holomorphic where $\lvert z \rvert < q$.
     \end{theorem}
     
-    Proof idea:
-    \begin{itemize}
-        \item Express $\mathfrak{S}_n(z)$ as the $n$-th coefficient of generating function $\mathfrak{A}(u,z) = (1 - qu)^{-z} \mathfrak{B}(u,z)$.
-        \item Use Cauchy's integral formula along with the classical Hankel formula for the reciprocal Gamma function with combinatorial modifications to extract the coefficient.
-    \end{itemize}
+    This result improves slightly on a paper by Das, Kuo, Liu, and S. (2026) where the $\MFd_j(z)$ were replaced by $\MFc_j(n,z)$.
+    The new removal of the $n$-dependence is combinatorial and has no parallel in Delange's work in $\ZZ$.
+    
+    \unfootnote{The range for $Z$ is actually $0 < Z < q$ but this leads to complicated formulas. We simplify for the presentation.}
 \end{frame}
 
-\begin{frame}{Generating Function for $\mathfrak{S}_n(z)$}
+\begin{frame}{Generating Function for $\MFS_n(z)$}
+    Recall that $\displaystyle \MFS_n(z) = \sum_{F \in \MCM_n} z^{\Omega(F)}$.
     Define
-    \[ \mathfrak{A}(u,z) := \prod_{P \in \mathcal{P}} \left(1 - zu^{\mathrm{ord} P}\right)^{-1} \]
-    and
-    \[ \mathfrak{B}(u,z) := \prod_{P \in \mathcal{P}} \frac{\left(1 - u^{\mathrm{ord} P}\right)^z}{\left(1 - zu^{\mathrm{ord} P}\right)}. \]
-    The expression $(1 - qu)^{-z} \mathfrak{B}(u,z)$ is an analytic continuation of $\mathfrak{A}(u,z)$ to the region $\lvert u \rvert < \min\left(\frac{1}{\sqrt{q}},\frac{1}{Z}\right)$ except the branch cut $\left[\frac{1}{q},\infty\right)$.
-    A circular contour with radius $> \frac{1}{q}$ with an indent to avoid the branch cut provides a sharper estimate than a circular contour with radius $< \frac{1}{q}$.
+    \begin{align*}
+        \MFA(u,z) &:= \prod_{P \in \MCP} \left(1 - zu^{\ord P}\right)^{-1} = \sum_{n = 0}^\infty \MFS_n(z) u^n \quad \textrm{and} \\
+        \MFB(u,z) &:= \prod_{P \in \MCP} \frac{\left(1 - u^{\ord P}\right)^z}{\left(1 - zu^{\ord P}\right)}.
+    \end{align*}
+    For a fixed $\lvert z \rvert < q^{\frac{1}{2}}$, the function
+    \[ (1 - qu)^{-z} \MFB(u,z) \]
+     is an analytic continuation of $\MFA(u,z)$ to the region $\lvert u \rvert < q^{-\frac{1}{2}}$ except the branch cut $\left[q^{-1},\infty\right)$.
+    When using Cauchy's integral formula to extract $\MFS_n(z)$ from the generating function, we integrate on a circular contour with radius $>q^{-1}$ with an indent to avoid the branch cut.
+\end{frame}
+
+\begin{frame}{Region of Convergence}
+    \begin{figure}[h!]
+        \begin{tikzpicture}
+            \draw[help lines,<->](-5,0) -- (5,0) coordinate (xaxis);
+            \draw[help lines,<->](0,-4) -- (0,4) coordinate (yaxis);
+            \draw (-5,0) node[above right] {$-\infty$};
+            \draw (5,0) node[above] {$+\infty$};
+            \draw (0,-4) node[above right] {$-i\infty$};
+            \draw (0,4) node[below right] {$+i\infty$};
+            \path[draw,dashed,line width=1](3.5,0) arc(0:360:3.5);
+            \path[draw,dashed,line width=1](1.5,0) arc(0:360:1.5);
+            \path[draw,dashed,line width=1](1.5,0) -- (5,0);
+            \filldraw (1.5,0) circle (2pt) node[above right]{$\frac{1}{q}$};
+            \filldraw (3.5,0) circle (2pt) node[above right]{$\frac{1}{\sqrt{q}}$};
+        \end{tikzpicture}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Contour of Integration}
+    \begin{figure}[h!]
+        \begin{tikzpicture}
+            \draw[help lines,<->](-5,0) -- (5,0) coordinate (xaxis);
+            \draw[help lines,<->](0,-4) -- (0,4) coordinate (yaxis);
+            \draw (-5,0) node[above right] {$-\infty$};
+            \draw (5,0) node[above] {$+\infty$};
+            \draw (0,-4) node[above right] {$-i\infty$};
+            \draw (0,4) node[below right] {$+i\infty$};
+            \path[draw,dashed,line width=1](3.5,0) arc(0:360:3.5);
+            \path[draw,line width=2,decoration={markings,mark=between positions 0.125 and 0.875 step 0.25 with {\arrow[line width=1pt]{>}}},postaction={decorate}](3,0) arc(0:360:3);
+            \path[draw,line width=2](2.5,0) -- (3,0);
+            \path[draw,line width=2,decoration={markings,mark=between positions 0.125 and 0.875 step 0.25 with {\arrow[line width=1pt]{>}}},postaction={decorate}](2.5,0) arc(360:0:1);
+            \path[draw,dashed,line width=1](1.5,0) -- (5,0);
+            \node[fill=white,inner sep=2pt] (upperbranch) at (0.4,2) {$\arg(1 - qu) = -\pi$};
+            \node[fill=white,inner sep=2pt] (lowerbranch) at (0.4,-2) {$\arg(1 - qu) = \pi$};
+            \draw[->,thin] (upperbranch.south east) -- (2.75,0.18);
+            \draw[->,thin] (lowerbranch.north east) -- (2.75,-0.18);
+            \filldraw (1.5,0) circle (2pt) node[above right]{$\frac{1}{q}$};
+            \filldraw (3.5,0) circle (2pt) node[above right]{$\frac{1}{\sqrt{q}}$};
+        \end{tikzpicture}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{The Hankel Contour $\MCH$}
+    \begin{figure}[h!]
+        \begin{tikzpicture}
+            \draw[help lines,<->](-5,0) -- (5,0) coordinate (xaxis);
+            \draw[help lines,<->](0,-4) -- (0,4) coordinate (yaxis);
+            \draw (-5,0) node[above right] {$-\infty$};
+            \draw (5,0) node[above] {$+\infty$};
+            \draw (0,-4) node[above right] {$-i\infty$};
+            \draw (0,4) node[below right] {$+i\infty$};
+
+            \path[draw,line width=2,color=black,decoration={markings,mark=between positions 0.125 and 0.875 step 0.25 with {\arrow[line width=1pt]{>}}},postaction={decorate}](-1,0) arc(180:540:1);
+            \path[draw,line width=2,color=black](-1,0) -- (-5,0);
+            \node[fill=white,inner sep=2pt] (upperhankel) at (-3,.5) {$\arg v = \pi$};
+            \node[fill=white,inner sep=2pt] (lowerhankel) at (-3,-.5) {$\arg v = -\pi$};
+            \filldraw (-1,0) circle (2pt) node[above left]{$-1$};
+        \end{tikzpicture}
+    \end{figure}
 \end{frame}
 
 \begin{frame}{Hankel's Formula for the Reciprocal Gamma Function}
+    
     It is classical that
-    \[ \frac{1}{\Gamma(s)} = \frac{1}{2 \pi i} \int_{\mathcal{H}} v^{-s} e^v \ dv. \]
-    For the computation in $\mathbb{F}_q[t]$, we estimate
-    \[ \frac{1}{2 \pi i} \int_{\mathcal{H}} v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv \]
-    as an asymptotic series in powers of $n^{-1}$ with coefficients involving terms of the form $1/\Gamma(s - j)$.
+    \[ \frac{1}{\Gamma(s)} = \frac{1}{2 \pi i} \int_{\MCH} v^{-s} e^v \ dv. \]
+    This integral appears naturally in Selberg's and Delange's work in $\ZZ$.
+    In $\Fqt$, the integral which appears is instead
+    \[ \frac{1}{2 \pi i} \int_{\MCH} v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv. \]
+    
+    \begin{theorem}
+        For $N \geq 0$ and $Z > 0$, uniformly for $n \geq \max(1,Z) + 1$ and $\lvert z \rvert \leq Z$,
+        \[ \frac{1}{2 \pi i} \int_{\MCH} v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv = \sum_{j = 0}^N \frac{\MFa_j(z)}{n^j} + O_{N,Z}\left(\frac{1}{n^{N + 1}}\right) \]
+        where
+        \[ \MFa_j(z) = \sum_{\ell = j}^{2j} \frac{b_{\ell,j}}{\Gamma(z - \ell)} \]
+        for a certain doubly indexed sequence of real numbers $b_{\ell,j}$.
+    \end{theorem}
 \end{frame}
 
-\begin{frame}{Applying Delange's Method to Estimate $\mathfrak{W}_k(n)$}
+\begin{frame}{Applying Delange's Method to Estimate $\MFW_k(n)$}
+    Recall that $\displaystyle \MFS_n(z) = \sum_{F \in \MCM_n} z^{\Omega(F)}$ and $\displaystyle \MFW_k(n) = \Big\lvert \{F \in \MCM_n : \Omega(F) = k\} \Big\rvert$.
     \begin{theorem}
         For $N \geq 0$ and $0 < Z < q$, uniformly for $n \geq 2$ and $1 \leq k \leq Z \log n$,
-        \[ \mathfrak{W}_k(n) = \frac{q^n}{n} \left(\sum_{j = 0}^N \frac{\mathfrak{p}_{k,j}(\log n)}{n^j} + O_{N,q,Z}\left(\frac{(\log n)^k}{n^{N + 1}}\right)\right) \]
-        for a certain sequence of polynomials $\mathfrak{p}_{k,j}(z)$ of degree at most $k - 1$.
+        \[ \MFW_k(n) = \frac{q^n}{n} \left(\sum_{j = 0}^N \frac{\MFp_{k,j}(\log n)}{n^j} + O_{N,q}\left(\frac{(\log n)^k}{n^{N + 1}}\right)\right) \]
+        for a certain sequence of polynomials $\MFp_{k,j}(z)$ of degree at most $k - 1$.
     \end{theorem}
     
-    Proof idea: apply Cauchy's integral formula to $\mathfrak{S}_n(z)$.
+    The theorem is proved by applying Cauchy's integral formula term by term to
+    \[ \MFS_n(z) = q^n n^{z - 1} \left(\sum_{j = 0}^N \frac{\MFd_j(z)}{n^j} + O_{N,q}\left(\frac{1}{n^{N + 1}}\right)\right). \]
 \end{frame}
 
 \begin{frame}{Generalizations}
-    Let $B \in \mathcal{M}$ and and $0 \leq \ell \leq n$.
-    The polynomials in $\mathcal{M}$ can be partitioned into equivalence classes according to their remainder mod $B$ and their leading $\ell$ coefficients.
+    Let $B \in \MCM$ and and $0 \leq \ell \leq n$.
+    The polynomials in $\MCM$ can be partitioned into equivalence classes according to their remainder mod $B$ and their leading $(\ell + 1)$ coefficients (the leading coefficient is always $1$).
     \begin{definition}
-        A Hayes character mod $B$ of $\ell$ coefficients is a function $\chi : \mathcal{M} \to \mathbb{C}$ satisfying
+        A Hayes character mod $B$ of $\ell$ coefficients is a function $\chi : \MCM \to \CC$ satisfying
 	    \begin{itemize}
 		    \item $\chi(F) = \chi(G)$ if $F \sim G$,
 		    \item $\chi(FG) = \chi(F)\chi(G)$, and
 		    \item $\chi(F) \neq 0$ if and only if $(B,F) = 1$.
 		\end{itemize}
+		The principal Hayes character $\chi_0(F)$ is the indicator function for the predicate $(B,F) = 1$.
     \end{definition}
     \begin{definition}
-        Let $M \in \mathcal{M}_n$.
+        Let $M \in \MCM_n$.
         The generalized arithmetic progression (GAP) of $\ell$ coefficients mod $B$ for $M$ is
-        \[ \mathrm{GAP}(\ell,B,M) := \left\{F \in \mathcal{M}_n : \mathrm{ord}(F - M) < n - \ell, \ F \equiv M \pmod{B}\right\}. \]
+        \[ \mathrm{GAP}(\ell,B,M) := \left\{F \in \MCM_n : \ord(F - M) < n - \ell, \ F \equiv M \pmod*{B}\right\}. \]
     \end{definition}    
 \end{frame}
 
 \begin{frame}{Generalizations}
-    Starting with a good estimate for
-    \[ \mathfrak{S}_{n,\chi}(z) := \sum_{F \in \mathcal{M}_n} \chi(F) z^{\Omega(F)}, \]
-    we can obtain good estimates for the following:
+    In the thesis, we give asymptotic series approximations for
     \begin{itemize}
-        \item $\displaystyle \mathfrak{S}_{\ell,B,M}(z) := \sum_{F \in \mathrm{GAP}(\ell,B,M)} z^{\Omega(F)}$
-        \item $\displaystyle \mathfrak{W}_k(\ell,B,M) := \Big\lvert \{F \in \mathrm{GAP}(\ell,B,M) : \Omega(F) = k\} \Big\rvert$
+        \item $\displaystyle \sum_{\substack{F \in \MCM_n \\ (B,F) = 1}} z^{\Omega(F)}$,
+        \item $\displaystyle \sum_{F \in \MCM_n} \chi(F) z^{\Omega(F)}$ for any non-principal Hayes character $\chi$,
+        \item $\displaystyle \sum_{F \in \mathrm{GAP}(\ell,B,M)} z^{\Omega(F)}$, and
+        \item $\displaystyle \Big\lvert \{F \in \mathrm{GAP}(\ell,B,M) : \Omega(F) = k\} \Big\rvert$.
     \end{itemize}
-    The key is the formula
-    \[ \sum_\chi \overline{\chi(M)} \chi(F) = \begin{cases} \varphi(B), & \textrm{if} \ F \equiv M \pmod{B}, \ \textrm{or} \\ 0, & \textrm{otherwise,} \end{cases} \]
-    where $\varphi(B)$ is the number of invertible residues mod $B$.
+    The formula
+    \[ \sum_\chi \overline{\chi(M)} \chi(F) = \begin{cases} \varphi(B), & \textrm{if} \ F \equiv M \pmod*{B}, \ \textrm{or} \\ 0, & \textrm{otherwise,} \end{cases} \]
+    where $\varphi(B)$ is the number of invertible residues mod $B$, connects the first two estimates to the third.
+    The fourth is obtained from the third by Cauchy's integral formula.    
 \end{frame}
 
-\begin{frame}{The Function Field $\mathbb{K}_\infty$}
-    Just as $\mathbb{F}_q[t]$ plays the role of the integers, the field of Laurent series in $t^{-1}$ over $\mathbb{F}_q$ plays the role of the real numbers.
-    Define
-    \[ \mathbb{K}_\infty := \left\{\sum_{-\infty < j \leq n} \alpha_j t^j : n \in \mathbb{Z} \ \textrm{and} \ \forall j \ \alpha_j \in \mathbb{F}_q\right\}. \]
-    For $\alpha \in \mathbb{K}_\infty$, define
-    \[ \lfloor \alpha \rfloor = \begin{cases} \alpha_0 + \dots + \alpha_n t^n, & \textrm{if} \ n \geq 0, \ \textrm{or} \\ 0, & \textrm{otherwise,} \end{cases}. \]
-    Finally, define the additive character
-    \[ e(\alpha) = \exp\left(\frac{2 \pi i}{p} \mathrm{tr} \left(\alpha_{-1}\right)\right), \]
-    where $\mathrm{tr}$ is the field trace $\mathbb{F}_q \to \mathbb{F}_p$.
+\begin{frame}{Fourier Analysis on $\K$}
+    Recall the definition
+    \[ e(\alpha) = \exp\left(\frac{2 \pi i}{p} \tr\left(\alpha_{-1}\right)\right). \]
+    We estimate
+    \[ \sum_{F \in \MCM_n} e(F \alpha) z^{\Omega(F)} \]
+    by two different methods depending on the approximation properties of $\alpha$.
+    More precisely, there exist $A \in \Fqt$ and $B \in \MCM$ such that
+    \begin{itemize}
+        \item $(A,B) = 1$,
+        \item $\lvert B \rvert \leq q^n$, and
+        \item $\left\lvert \alpha - \frac{A}{B} \right\rvert < \frac{1}{q^n \lvert B \rvert}$.
+    \end{itemize}
+    If such $A,B$ exist with $\lvert B \rvert$ ``much smaller'' than $q^n$, then the estimates over GAP's can be used.
+    Else, we apply a $\K$-analogue of a theorem of Montgomery/Vaughan about multiplicative functions.
 \end{frame}
 
 \begin{frame}{Applying Montgomery/Vaughan's Method to Exponential Sums with Multiplicative Coefficients}
     \begin{definition}
-        Let $\mathscr{M}$ denote the set of functions $\mathfrak{m} : \mathbb{F}_q[t] \to \mathbb{C}$ satisfying the following conditions:
+        Let $\MSM$ denote the set of functions $\MFm : \Fqt \to \CC$ satisfying the following conditions:
         \begin{itemize}
-            \item If $(F,G) = 1$, then $\mathfrak{m}(FG) = \mathfrak{m}(F) \mathfrak{m}(G)$.
-            \item For all $P \in \mathcal{P}$, $\lvert \mathfrak{m}(P) \rvert \leq 1$.
-            \item $\displaystyle \sum_{\mathrm{ord} F < n} \lvert \mathfrak{m} \rvert^2 \leq q^n$.
+            \item If $(F,G) = 1$, then $\MFm(FG) = \MFm(F) \MFm(G)$.
+            \item For all $P \in \MCP$, $\lvert \MFm(P) \rvert \leq 1$.
+            \item $\displaystyle \sum_{\ord F < n} \lvert \MFm(F) \rvert^2 \leq q^n$.
         \end{itemize}
     \end{definition}
+    
+    For convenience, denote by $\MCF_{<n}$ the set of polynomials of order $<n$.
+    
     \begin{theorem}
-        For $A \in \mathbb{F}_q[t]$, $B \in \mathcal{M}$ such that $(A,B) = 1$, and $\mathfrak{m} \in \mathscr{M}$,
-        \[ \sum_{\mathrm{ord} F < n} \mathfrak{m}(F) e\left(\frac{FA}{B}\right) \ll_q \frac{q^n}{n} + \frac{q^n}{\sqrt{\varphi(B)}} + \sqrt{q^{n + \mathrm{ord} B} \mathrm{ord} B}. \]
+        For $A \in \Fqt$, $B \in \MCM$ such that $(A,B) = 1$, and $\MFm \in \MSM$,
+        \[ \sum_{F \in \MCF_{<n}} \MFm(F) e\left(\frac{FA}{B}\right) \ll_q \frac{q^n}{n} + \frac{q^n}{\sqrt{\varphi(B)}} + \sqrt{q^n \lvert B \rvert \ord B}. \]
     \end{theorem}
     
-    In particular, $z^{\Omega(F)}$ is an element of $\mathscr{M}$.
+    In particular, $z^{\Omega(F)}$ is an element of $\MSM$ when $\lvert z \rvert = 1$.
 \end{frame}
 
-\begin{frame}{Exponential Sums with Multiplicative Coefficients}
-    Starting with the estimate for $\mathfrak{S}_{\ell,B,M}(z)$ when $\mathrm{ord} B$ is small compared to $\mathrm{ord} M$, we can obtain a good estimate for
-    \[ \mathfrak{S}_{n,\alpha}(z) := \sum_{F \in \mathcal{M}_n} e(F \alpha) z^{\Omega(F)} \]
-    when $\mathrm{ord}\left(\alpha - \frac{A}{B}\right) < -n - \mathrm{ord} B$ for some $A \in \mathbb{F}_q[t]$.
-    When $\mathrm{ord} B$ is large, we instead use the general theorem about multiplicative functions from the previous slide.
-\end{frame}
-
-\begin{frame}{Application: A $\mathbb{F}_q[t]$-Analogue of a Result of Rivat, S\'ark\"ozy, and Stewart}
-    Define
-    \[ \mathcal{F}_{<n} := \{F \in \mathbb{F}_q[t] : \mathrm{ord} F < n\}. \]
-    For $\mathcal{A},\mathcal{B} \subseteq \mathcal{F}_{<n}$, $b \geq 2$, and $r \in \mathbb{Z}$, define
-    \[ \mathcal{S} := \{(A,B) \in \mathcal{A} \times \mathcal{B} : A + B \neq 0 \ \textrm{and} \ \Omega(A + B) \equiv r \pmod{b}\}. \]
+\begin{frame}{Application: A $\Fqt$-Analogue of a Result of Rivat, S\'ark\"ozy, and Stewart}
+    For $\MCA,\MCB \subseteq \MCF_{<n}$, $b \geq 2$, and $r \in \ZZ$, define
+    \[ \MCS := \{(A,B) \in \MCA \times \MCB : A + B \neq 0 \ \textrm{and} \ \Omega(A + B) \equiv r \pmod*{b}\}. \]
     
     \begin{theorem}
         Uniformly for $b,n,r$,
-        \[ \lvert \mathcal{S} \rvert = \frac{\lvert \mathcal{A} \rvert \lvert \mathcal{B} \rvert}{b} + O_q\left(\frac{q^n \left(\lvert \mathcal{A} \rvert \lvert \mathcal{B} \rvert\right)^{\frac{1}{2}}}{n^{\mathfrak{E}(b)}}\right), \]
+        \[ \lvert \MCS \rvert = \frac{\lvert \MCA \rvert \lvert \MCB \rvert}{b} + O_q\left(\frac{q^n \left(\lvert \MCA \rvert \lvert \MCB \rvert\right)^{\frac{1}{2}}}{n^{\MFE(b)}}\right), \]
         where
-        \[ \mathfrak{E}(b) = \min\left(1,1 - \cos \frac{2 \pi}{b}\right). \]
+        \[ \MFE(b) = \min\left(1,1 - \cos \frac{2 \pi}{b}\right). \]
     \end{theorem}
+    
+    Proof idea: Apply the Fourier analysis estimates to
+    \[ \lvert \MCS \rvert = \int_{\lvert \alpha \rvert < 1} \sum_{A \in \MCA} \sum_{B \in \MCB} \sum_{\substack{F \in \MCF_{<n}^* \\ \Omega(F) \equiv r \pmod*{b}}} e((A + B - F) \alpha) \ d\alpha. \]
 \end{frame}
 
-\begin{frame}{Application: A $\mathbb{F}_q[t]$-Analogue of a Result of Banks and Shparlinski}
+\begin{frame}{Application: A $\K$-Analogue of a Result of Banks and Shparlinski}
     \begin{theorem}
-        For $\alpha \in \mathbb{K}_\infty^*$ and $\beta \in \mathbb{K}_\infty$, we have
-        \[ \sum_{\substack{\mathrm{ord} F < n \\ \lvert F \alpha + \beta \rvert \neq 0}} (-1)^{\Omega(\lvert F \alpha + \beta \rvert)} \ll_{q,\alpha,\beta} \frac{q^n}{n}. \]
+        For $\alpha \in \K^*$ and $\beta \in \K$, we have
+        \[ \sum_{\substack{\ord F < n \\ \lfloor F \alpha + \beta \rfloor \neq 0}} (-1)^{\Omega(\lfloor F \alpha + \beta \rfloor)} \ll_{q,\alpha,\beta} \frac{q^n}{n}. \]
     \end{theorem}
     
     Proof idea: express the set of $\lvert F \alpha + \beta \rvert$ as a sumset and apply the theorem from the last slide with $b = 2$.
