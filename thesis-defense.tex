@@ -34,11 +34,29 @@
     \titlepage
 \end{frame}
 
+\begin{frame}{Prime Divisor Counting in $\ZZ$}
+    \begin{definition}
+        For $n \in \ZZ^+$ with prime factorization $p_1^{e_1} \cdots p_r^{e_r}$, define
+        \[ \Omega(n) := e_1 + \dots + e_r. \]
+        For $x \geq 1$, $k \in \ZZ^+$, and $z \in \CC$, define
+        \begin{align*}
+            \MFW_k(x) &:= \Big\lvert \{1 \leq m \leq x : \Omega(m) = k\} \Big\rvert \quad \textrm{and} \\
+            \MFS_x(z) &:= \sum_{1 \leq m \leq x} z^{\Omega(m)} = 1 + \sum_{k = 1}^\infty \MFW_k(x) z^k.
+        \end{align*}
+    \end{definition}
+    \begin{itemize}
+        \item \textbf{Landau (1909).} For $k \geq 1$, $\displaystyle \MFW_k(x) \sim \frac{x (\log\log x)^{k - 1}}{(k - 1)! \log x} \quad (x \to \infty)$.
+        \item \textbf{Selberg (1954).} Estimated $\MFS_x(z)$ and consequently $\MFW_k(x)$ with explicit error terms for $\lvert z \rvert < 2$ and $1 \leq k < 2 \log \log x$.
+        \item \textbf{Delange (1971).} Estimated $\MFS_x(z)$ and consequently $\MFW_k(x)$ via asymptotic series for $\lvert z \rvert < 2$ and $1 \leq k < 2 \log \log x$.
+    \end{itemize}
+\end{frame}
+
 \begin{frame}{$\ZZ$ vs. $\Fqt$}
-    Let $q$ be a prime power.
+    Let $q = p^d$ be a prime power.
     The theory of the integers $\ZZ$ is mirrored by the theory of the polynomial ring $\Fqt$.
     
     \begin{center}
+        \renewcommand{\arraystretch}{1.3}
 	    \begin{tabular}{c|c}
 	        $\ZZ$ & $\Fqt$ \\
 	        \hline
@@ -47,18 +65,17 @@
 	        Primes $\PP$ & Monic irreducible polynomials $\MCP$ \\
 	        \hline
 	        Unique factorization into primes & Unique factorization into monic\\
-	        and a unit in $\{-1,1\}$ & irreducibles and a unit in $\FF_q^*$ \\
-	        \hline
-	        $\displaystyle \Omega(u \cdot p_1^{e_1} \cdots p_r^{e_r}) = e_1 + \dots + e_r$ & $\displaystyle \Omega(u \cdot P_1^{e_1} \cdots P_r^{e_r}) = e_1 + \dots + e_r$
+	        and a unit in $\{-1,1\}$ & irreducibles and a unit in $\FF_q^*$
     \end{tabular}
     \end{center}
 \end{frame}
 
 \begin{frame}{$\RR$ vs. $\K$}
-    The theory of the real numbers $\RR$ is mirrored by the theory of the theory of the field $\K$ of Laurent series in $t^{-1}$ over $\FF_q$:
+    The theory of the real numbers $\RR$ is mirrored by the theory of the field $\K$ of Laurent series in $t^{-1}$ over $\FF_q$:
     \[ \K := \left\{\sum_{-\infty < j \leq n} \alpha_j t^j : n \in \ZZ, \ \alpha_j \in \FF_q, \ \alpha_n \neq 0\right\} \cup \{0\}. \]
     
     \begin{center}
+        \renewcommand{\arraystretch}{1.3}
 	    \begin{tabular}{c|c}
 	        $\RR$ & $\K$ \\
 	        \hline
@@ -72,29 +89,15 @@
     \end{center}
 \end{frame}
 
-\begin{frame}{Previous Results in $\ZZ$}
-    \begin{definition}
-        For $k,n,x \geq 1$, $k,n \in \ZZ$, $z \in \CC$, define
-        \begin{align*}
-            \MFW_k(x) &:= \Big\lvert \{1 \leq m \leq x : \Omega(m) = k\} \Big\rvert \quad \textrm{and} \\
-            \MFS_x(z) &:= \sum_{1 \leq m \leq x} z^{\Omega(m)} = \sum_{k = 1}^\infty \MFW_k(x) z^k.
-        \end{align*}
-    \end{definition}
-    \begin{itemize}
-        \item \textbf{Landau (1909).} For $k \geq 1$, $\displaystyle \MFW_k(x) \sim \frac{x (\log\log x)^{k - 1}}{(k - 1)! \log x} \quad (x \to \infty)$.
-        \item \textbf{Selberg (1954).} Estimated $\MFS_x(z)$ and consequently $\MFW_k(x)$ with explicit error terms for $\lvert z \rvert < 2$ and $1 \leq k < 2 \log \log x$.
-        \item \textbf{Delange (1971).} Estimated $\MFS_x(z)$ and consequently $\MFW_k(x)$ via asymptotic series with better explicit error terms for $\lvert z \rvert < 2$ and $\MFW_k(x)$ for $1 \leq k < 2 \log \log x$.
-    \end{itemize}
-\end{frame}
-
 \begin{frame}{Previous Results in $\Fqt$}
     For convenience, denote by $\MCM_n$ the set of monic polynomials of order $n$.
-    
     \begin{definition}
+        For $F \in \MCM$ with monic irreducible factorization $P_1^{e_1} \cdots P_r^{e_r}$, define
+        \[ \Omega(F) = e_1 + \dots + e_r. \]
         For $k,n \in \ZZ^+$ and $z \in \CC$, define
         \begin{align*}
             \MFW_k(n) &:= \Big\lvert \{F \in \MCM_n : \Omega(F) = k\} \Big\rvert \quad \textrm{and}\\
-            \MFS_n(z) &:= \sum_{F \in \MCM_n} z^{\Omega(F)} = \sum_{k = 1}^\infty \MFW_k(n) z^k.
+            \MFS_n(z) &:= \sum_{F \in \MCM_n} z^{\Omega(F)} = 1 + \sum_{k = 1}^\infty \MFW_k(n) z^k.
         \end{align*}
     \end{definition}
     
@@ -123,7 +126,7 @@
     Recall that $\displaystyle \MFS_n(z) = \sum_{F \in \MCM_n} z^{\Omega(F)}$.
     Define
     \begin{align*}
-        \MFA(u,z) &:= \prod_{P \in \MCP} \left(1 - zu^{\ord P}\right)^{-1} = \sum_{n = 0}^\infty \MFS_n(z) u^n \quad \textrm{and} \\
+        \MFA(u,z) &:= \prod_{P \in \MCP} \left(1 - zu^{\ord P}\right)^{-1} = 1 + \sum_{n = 1}^\infty \MFS_n(z) u^n \quad \textrm{and} \\
         \MFB(u,z) &:= \prod_{P \in \MCP} \frac{\left(1 - u^{\ord P}\right)^z}{\left(1 - zu^{\ord P}\right)}.
     \end{align*}
     For a fixed $\lvert z \rvert < q^{\frac{1}{2}}$, the function
@@ -202,20 +205,18 @@
     \[ \frac{1}{2 \pi i} \int_{\MCH} v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv. \]
     
     \begin{theorem}
-        For $N \geq 0$ and $Z > 0$, uniformly for $n \geq \max(1,Z) + 1$ and $\lvert z \rvert \leq Z$,
-        \[ \frac{1}{2 \pi i} \int_{\MCH} v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv = \sum_{j = 0}^N \frac{\MFa_j(z)}{n^j} + O_{N,Z}\left(\frac{1}{n^{N + 1}}\right) \]
-        where
-        \[ \MFa_j(z) = \sum_{\ell = j}^{2j} \frac{b_{\ell,j}}{\Gamma(z - \ell)} \]
-        for a certain doubly indexed sequence of real numbers $b_{\ell,j}$.
+        For $N \geq 0$ and $Z > 0$, uniformly for $n \geq \max(1,Z) + 1$ and $\lvert s \rvert \leq Z$,
+        \[ \frac{1}{2 \pi i} \int_{\MCH} v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv = \sum_{j = 0}^N \frac{\MFa_j(s)}{n^j} + O_{N,Z}\left(\frac{1}{n^{N + 1}}\right) \]
+        where $\displaystyle \MFa_j(s) = \sum_{\ell = j}^{2j} \frac{b_{\ell,j}}{\Gamma(s - \ell)}$ for certain real numbers $b_{\ell,j}$.
     \end{theorem}
 \end{frame}
 
 \begin{frame}{Applying Delange's Method to Estimate $\MFW_k(n)$}
     Recall that $\displaystyle \MFS_n(z) = \sum_{F \in \MCM_n} z^{\Omega(F)}$ and $\displaystyle \MFW_k(n) = \Big\lvert \{F \in \MCM_n : \Omega(F) = k\} \Big\rvert$.
     \begin{theorem}
-        For $N \geq 0$ and $0 < Z < q$, uniformly for $n \geq 2$ and $1 \leq k \leq Z \log n$,
-        \[ \MFW_k(n) = \frac{q^n}{n} \left(\sum_{j = 0}^N \frac{\MFp_{k,j}(\log n)}{n^j} + O_{N,q}\left(\frac{(\log n)^k}{n^{N + 1}}\right)\right) \]
-        for a certain sequence of polynomials $\MFp_{k,j}(z)$ of degree at most $k - 1$.
+        For $N \geq 0$ and $0 < Z < q^{\frac{1}{2}}$, uniformly for $n \geq 2$ and $1 \leq k \leq Z \log n$,
+        \[ \MFW_k(n) = \frac{q^n}{n} \left(\sum_{j = 0}^N \frac{\MFp_{k,j}(\log n)}{n^j} + O_{N,q}\left(\frac{(\log n)^k}{k! n^{N + 1}}\right)\right) \]
+        for a certain sequence of polynomials $\MFp_{k,j}(z)$ of degree $\leq (k - 1)$.
     \end{theorem}
     
     The theorem is proved by applying Cauchy's integral formula term by term to
@@ -223,7 +224,7 @@
 \end{frame}
 
 \begin{frame}{Generalizations}
-    Let $B \in \MCM$ and and $0 \leq \ell \leq n$.
+    Let $B \in \MCM$ and $0 \leq \ell \leq n$.
     The polynomials in $\MCM$ can be partitioned into equivalence classes according to their remainder mod $B$ and their leading $(\ell + 1)$ coefficients (the leading coefficient is always $1$).
     \begin{definition}
         A Hayes character mod $B$ of $\ell$ coefficients is a function $\chi : \MCM \to \CC$ satisfying
@@ -232,7 +233,6 @@
 		    \item $\chi(FG) = \chi(F)\chi(G)$, and
 		    \item $\chi(F) \neq 0$ if and only if $(B,F) = 1$.
 		\end{itemize}
-		The principal Hayes character $\chi_0(F)$ is the indicator function for the predicate $(B,F) = 1$.
     \end{definition}
     \begin{definition}
         Let $M \in \MCM_n$.
@@ -242,36 +242,30 @@
 \end{frame}
 
 \begin{frame}{Generalizations}
-    In the thesis, we give asymptotic series approximations for
+    For $\ord B + \ell + 1$ smaller than a certain multiple $\delta n$ of $n$, we perform the following computations:
     \begin{itemize}
-        \item $\displaystyle \sum_{\substack{F \in \MCM_n \\ (B,F) = 1}} z^{\Omega(F)}$,
-        \item $\displaystyle \sum_{F \in \MCM_n} \chi(F) z^{\Omega(F)}$ for any non-principal Hayes character $\chi$,
-        \item $\displaystyle \sum_{F \in \mathrm{GAP}(\ell,B,M)} z^{\Omega(F)}$, and
-        \item $\displaystyle \Big\lvert \{F \in \mathrm{GAP}(\ell,B,M) : \Omega(F) = k\} \Big\rvert$.
+        \item We compute an estimate for $\displaystyle \sum_{F \in \MCM_n} \chi(F) z^{\Omega(F)}$.
+        \item Let $\varphi(B)$ denote the number of invertible residues mod $B$.
+        Using
+        \[ \sum_\chi \overline{\chi(M)} \chi(F) = \begin{cases} q^\ell \varphi(B), & \textrm{if} \ F \sim M, \ \textrm{or} \\ 0, & \textrm{otherwise,} \end{cases} \]
+        we compute an asymptotic series for
+        \[ \sum_{F \in \mathrm{GAP}(\ell,B,M)} z^{\Omega(F)}. \]
+        \item Using Cauchy's integral formula, we compute an asymptotic series for
+        \[ \Big\lvert \{F \in \mathrm{GAP}(\ell,B,M) : \Omega(F) = k\} \Big\rvert. \]
     \end{itemize}
-    The formula
-    \[ \sum_\chi \overline{\chi(M)} \chi(F) = \begin{cases} \varphi(B), & \textrm{if} \ F \equiv M \pmod*{B}, \ \textrm{or} \\ 0, & \textrm{otherwise,} \end{cases} \]
-    where $\varphi(B)$ is the number of invertible residues mod $B$, connects the first two estimates to the third.
-    The fourth is obtained from the third by Cauchy's integral formula.    
 \end{frame}
 
 \begin{frame}{Fourier Analysis on $\K$}
     Recall the definition
     \[ e(\alpha) = \exp\left(\frac{2 \pi i}{p} \tr\left(\alpha_{-1}\right)\right). \]
-    We estimate
-    \[ \sum_{F \in \MCM_n} e(F \alpha) z^{\Omega(F)} \]
-    by two different methods depending on the approximation properties of $\alpha$.
-    More precisely, there exist $A \in \Fqt$ and $B \in \MCM$ such that
-    \begin{itemize}
-        \item $(A,B) = 1$,
-        \item $\lvert B \rvert \leq q^n$, and
-        \item $\left\lvert \alpha - \frac{A}{B} \right\rvert < \frac{1}{q^n \lvert B \rvert}$.
-    \end{itemize}
-    If such $A,B$ exist with $\lvert B \rvert$ ``much smaller'' than $q^n$, then the estimates over GAP's can be used.
-    Else, we apply a $\K$-analogue of a theorem of Montgomery/Vaughan about multiplicative functions.
+    For the last few applications, we require an estimate, for $\lvert z \rvert \leq 1$, of
+    \[ \sum_{F \in \MCM_n} e(F \alpha) z^{\Omega(F)}. \]
+    By Kubota's analogue of Dirichlet's approximation theorem, there exist $A \in \Fqt$ and $B \in \MCM$ such that $(A,B) = 1$, $\lvert B \rvert \leq q^n$, and $\lvert \alpha - A/B \rvert < q^{-n} \lvert B \rvert^{-1}$.
+    If $\ord B < \delta n$, we use the previous estimates for the sum on GAPs.
+    Else, we apply a new $\K$-analogue of a theorem of Montgomery-Vaughan about multiplicative functions.
 \end{frame}
 
-\begin{frame}{Applying Montgomery/Vaughan's Method to Exponential Sums with Multiplicative Coefficients}
+\begin{frame}{Applying Montgomery-Vaughan's Method to Exponential Sums with Multiplicative Coefficients}
     \begin{definition}
         Let $\MSM$ denote the set of functions $\MFm : \Fqt \to \CC$ satisfying the following conditions:
         \begin{itemize}
@@ -280,39 +274,37 @@
             \item $\displaystyle \sum_{\ord F < n} \lvert \MFm(F) \rvert^2 \leq q^n$.
         \end{itemize}
     \end{definition}
-    
-    For convenience, denote by $\MCF_{<n}$ the set of polynomials of order $<n$.
-    
     \begin{theorem}
         For $A \in \Fqt$, $B \in \MCM$ such that $(A,B) = 1$, and $\MFm \in \MSM$,
-        \[ \sum_{F \in \MCF_{<n}} \MFm(F) e\left(\frac{FA}{B}\right) \ll_q \frac{q^n}{n} + \frac{q^n}{\sqrt{\varphi(B)}} + \sqrt{q^n \lvert B \rvert \ord B}. \]
+        \[ \sum_{0 \leq \ord F < n} \MFm(F) e\left(\frac{FA}{B}\right) \ll_q \frac{q^n}{n} + \frac{q^n}{\sqrt{\varphi(B)}} + \sqrt{q^n \lvert B \rvert \ord B}. \]
     \end{theorem}
-    
-    In particular, $z^{\Omega(F)}$ is an element of $\MSM$ when $\lvert z \rvert = 1$.
+    In particular, $z^{\Omega(F)}$ is an element of $\MSM$ when $\lvert z \rvert \leq 1$.
 \end{frame}
 
-\begin{frame}{Application: A $\Fqt$-Analogue of a Result of Rivat, S\'ark\"ozy, and Stewart}
-    For $\MCA,\MCB \subseteq \MCF_{<n}$, $b \geq 2$, and $r \in \ZZ$, define
+\begin{frame}{Application: An $\Fqt$-Analogue of a Result of Rivat, S\'ark\"ozy, and Stewart}
+    For sets $\MCA,\MCB$ of polynomials of degree $<n$ and $b,r \in \ZZ$ with $b \geq 2$, define
     \[ \MCS := \{(A,B) \in \MCA \times \MCB : A + B \neq 0 \ \textrm{and} \ \Omega(A + B) \equiv r \pmod*{b}\}. \]
     
     \begin{theorem}
-        Uniformly for $b,n,r$,
-        \[ \lvert \MCS \rvert = \frac{\lvert \MCA \rvert \lvert \MCB \rvert}{b} + O_q\left(\frac{q^n \left(\lvert \MCA \rvert \lvert \MCB \rvert\right)^{\frac{1}{2}}}{n^{\MFE(b)}}\right), \]
-        where
-        \[ \MFE(b) = \min\left(1,1 - \cos \frac{2 \pi}{b}\right). \]
+        Uniformly for $b,n,r$, with $\MFE(b) = \min\left(1,1 - \cos(2\pi/b)\right)$,
+        \[ \lvert \MCS \rvert = \frac{\lvert \MCA \rvert \lvert \MCB \rvert}{b} + O_q\left(\frac{q^n \left(\lvert \MCA \rvert \lvert \MCB \rvert\right)^{\frac{1}{2}}}{n^{\MFE(b)}}\right). \]
     \end{theorem}
     
-    Proof idea: Apply the Fourier analysis estimates to
+    Proof idea: using the normalized Haar measure on $\K$,
     \[ \lvert \MCS \rvert = \int_{\lvert \alpha \rvert < 1} \sum_{A \in \MCA} \sum_{B \in \MCB} \sum_{\substack{F \in \MCF_{<n}^* \\ \Omega(F) \equiv r \pmod*{b}}} e((A + B - F) \alpha) \ d\alpha. \]
+    Apply the Fourier series estimates from before after transformations.
 \end{frame}
 
 \begin{frame}{Application: A $\K$-Analogue of a Result of Banks and Shparlinski}
+    \begin{definition}
+        For $\alpha = \sum_{-\infty < j \leq n} \alpha_j t^j$, define $\lfloor \alpha \rfloor = \sum_{0 \leq j \leq n} \alpha_j t^j$.
+    \end{definition}
     \begin{theorem}
         For $\alpha \in \K^*$ and $\beta \in \K$, we have
         \[ \sum_{\substack{\ord F < n \\ \lfloor F \alpha + \beta \rfloor \neq 0}} (-1)^{\Omega(\lfloor F \alpha + \beta \rfloor)} \ll_{q,\alpha,\beta} \frac{q^n}{n}. \]
     \end{theorem}
     
-    Proof idea: express the set of $\lvert F \alpha + \beta \rvert$ as a sumset and apply the theorem from the last slide with $b = 2$.
+    Proof idea: express $\{\lfloor F \alpha + \beta \rfloor : \ord F < n\}$ as a sumset and apply the theorem from the last slide with $b = 2$.
 \end{frame}
 
 \end{document}
