@@ -1,0 +1,337 @@
+\documentclass{beamer}
+
+\usepackage{os-standard}
+\usepackage{os-function-field}
+\usepackage{tikz}
+
+\usetikzlibrary{decorations.markings}
+
+\makeatletter
+\NewCommandCopy\@@pmod\pmod
+\DeclareRobustCommand{\pmod}{\@ifstar\@pmods\@@pmod}
+\def\@pmods#1{\mkern4mu({\operator@font mod}\mkern 6mu#1)}
+\makeatother
+
+\title{On the Selberg--Delange Method in Polynomial Rings over Finite Fields}
+\author{Owen Sharpe}
+\institute{University of Waterloo}
+\date{}
+
+\begin{document}
+    \maketitle
+    
+    \begin{frame}{Counting Integers with $k$ Prime Factors}
+        Define
+        \[ \nu_p(n) = \max_{p^k \mid n} k, \qquad \Omega(n) := \sum_{p \mid n} \nu_p(n), \]
+        \[ \pi_k(x) := \Big\lvert \{1 \leq n \leq x : \Omega(n) = k\} \Big\rvert. \]
+        Landau proved that, for each fixed $k \geq 1$, as $x \to \infty$,
+        \[ \pi_k(x) \sim \frac{x}{\log x} \frac{(\log \log x)^{k - 1}}{(k - 1)!}. \]
+        (The $k = 1$ case is the Prime Number Theorem.)
+        \vspace{\baselineskip}
+
+        What if $k$ grows with $x$?
+    \end{frame}
+
+    \begin{frame}{Selberg's Estimates}
+        Define
+        \[ S_x(z) := \sum_{1 \leq n \leq x} z^{\Omega(n)} = 1 + \sum_{k = 1}^\infty \pi_k(x) z^k. \]
+        For fixed $0 < Z < 2$, uniformly for $x \geq 3$ and $\lvert z \rvert \leq Z$,
+        \[ S_x(z) = x (\log x)^{z - 1} \left(\MFd_0(z) + O_Z\left(\frac{1}{\log x}\right)\right), \]
+        where $\MFd_0(z)$ is holomorphic for $\lvert z \rvert < 2$.
+        Applying Cauchy's formula, uniformly for $1 \leq k \leq Z \log \log x$,
+        \[ \pi_k(x) = \frac{x}{\log x} \left(\MFp_k(\log \log x) + O_Z\left(\frac{1}{\log x} \frac{(\log \log x)^k}{k!}\right)\right), \]
+        where $\MFp_k(u)$ is a polynomial of degree $\leq (k - 1)$.
+    \end{frame}
+
+    \begin{frame}{Delange's Estimates}
+        For fixed $N \geq 0$ and $0 < Z < 2$, uniformly for $x \geq 3$ and $\lvert z \rvert \leq Z$,
+        \[ S_x(z) = x (\log x)^{z - 1} \left(\sum_{j = 0}^N \frac{\MFd_j(z)}{(\log x)^j} + O_{N,Z}\left(\frac{1}{(\log x)^{N + 1}}\right)\right), \]
+        where each $\MFd_j(z)$ is holomorphic for $\lvert z \rvert < 2$.
+        Applying Cauchy's formula, uniformly for $1 \leq k \leq Z \log \log x$,
+        \[ \pi_k(x) = \frac{x}{\log x} \left(\sum_{j = 0}^N \frac{\MFp_{k,j}(\log \log x)}{(\log x)^j} + O_{N,Z}\left(\frac{(\log \log x)^{k - 1}}{(\log x)^{N + 1}}\right)\right), \]
+        where each $\MFp_{k,j}(u)$ is a polynomial of degree $\leq (k - 1)$.
+    \end{frame}
+
+    \begin{frame}{From Integers to Polynomials}
+        Fix a prime power $q$.
+        Since $\FF_q[t]$ is a unique factorization domain, we can study ``number'' theory there too.
+        Essentially every object or quantity for $\ZZ$ has an analogue in $\FF_q[t]$.
+        \begin{center}
+            \begin{tabular}{ll}
+                \textbf{Integers} & $\boldsymbol{\FF_q[t]}$ \\
+                \hline
+                Positive integers $\ZZ^+$ & Monic polynomials $\MCM$ \\
+                Primes $\PP$ & Monic irreducibles $\MCP$ \\
+                Size $m$ & Norm $\lvert F \rvert = q^{\deg F}$ \\
+                Logarithmic size $\log m$ & Degree $\deg F$ \\
+                Integers between $1$ and $x$ & Monic polynomials $\MCM_n$ of degree $n$
+            \end{tabular}
+        \end{center}
+    \end{frame}
+    
+    \begin{frame}{The Polynomial Zeta Function}
+        Define the polynomial zeta function to be the formal power series
+        \[ \MFZ(u) := \sum_{F \in \MCM} u^{\deg F} = \prod_{P \in \MCP} \left(1 - u^{\deg P}\right)^{-1}. \]
+        There are exactly $q^n$ monic polynomials of degree $n$, so
+        \[ \MFZ(u) = \sum_{n = 0}^\infty q^n u^n = \frac{1}{1 - qu}. \]
+        This gives a meromorphic extension to the complex plane.
+    \end{frame}
+    
+    \begin{frame}{Zeta Functions and Prime Counting}
+        By studying the Riemann zeta function, one can prove that
+        \[ \pi(x) \sim \frac{x}{\log x}, \]
+        where $\pi(x)$ counts the primes in $[1,x]$.
+        \vspace{\baselineskip}        
+        
+        By studying the polynomial zeta function, one can prove that
+        \[ \pi(n) \sim \frac{q^n}{n}, \]
+        where $\pi(n)$ counts the monic irreducibles in $\MCP_n$.
+    \end{frame}
+
+    \begin{frame}{Counting Factors}
+        For $P \in \MCP$ and $F \in \MCM$, define
+        \[ \nu_P(F) = \max_{P^k \mid F} k, \qquad \Omega(F) = \sum_{P \mid F} \nu_P(F), \]
+        \[ \pi_k(n) = \Big\lvert \{F \in \MCM_n : \Omega(F) = k\} \Big\rvert. \]
+        For example, $\Omega\Big(t^2 (t + 1)^3\Big) = 5$.
+    \end{frame}
+
+    \begin{frame}{Warlimont/Datta Estimate for $S_n(z)$}
+        Define
+        \[ S_n(z) := \sum_{F \in \MCM_n} z^{\Omega(F)} = \sum_{k = 1}^\infty \pi_k(n) z^k. \]
+        For fixed $0 < Z < q$, uniformly for $n \geq 2$ and $\lvert z \rvert \leq Z$,
+        \[ S_n(z) = q^n n^{z - 1} \left(\MFd_{q,0}(z) + O_{q,Z}\left(\frac{1}{n}\right)\right), \]
+        where $\MFd_{q,0}(z)$ is holomorphic for $\lvert z \rvert < q$.
+        Compare with Selberg's formula
+        \[ S_x(z) = x (\log x)^{z - 1} \left(\MFd_0(z) + O_Z\left(\frac{1}{\log x}\right)\right). \]
+    \end{frame}
+    
+    \begin{frame}{Warlimont/Datta Estimate for $\pi_k(n)$}
+        Applying Cauchy's formula to $S_n(z)$, uniformly for $1 \leq k \leq Z \log n$,
+        \[ \pi_k(n) = \frac{q^n}{n} \left(\MFp_{q,k}(\log n) + O_{q,Z}\left(\frac{1}{n} \frac{(\log n)^k}{k!}\right)\right), \]
+        where $\MFp_{q,k}(u)$ is a polynomial of degree $\leq (k - 1)$.
+        Compare with Selberg's formula
+        \[ \pi_k(x) = \frac{x}{\log x} \left(\MFp_k(\log \log x) + O_Z\left(\frac{1}{\log x} \frac{(\log \log x)^k}{k!}\right)\right). \]
+    \end{frame}
+    
+    \begin{frame}{New Results}
+        For fixed $N \geq 0$ and $0 < Z < q$, uniformly for $n \geq 2$ and $\lvert z \rvert \leq Z$,
+        \[ S_n(z) = q^n n^{z - 1} \left(\sum_{j = 0}^N \frac{\MFd_{q,j}(z)}{n^j} + O_{N,q,Z}\left(\frac{1}{n^{N + 1}}\right)\right), \]
+        where each $\MFd_{q,j}(z)$ is holomorphic for $\lvert z \rvert < q$.
+        Applying Cauchy's formula, uniformly for $1 \leq k \leq Z \log n$,
+        \[ \pi_k(n) = \frac{q^n}{n} \left(\sum_{j = 0}^N \frac{\MFp_{q,k,j}(\log n)}{n^j} + O_{N,q,Z}\left(\frac{(\log n)^k}{n^{N + 1}}\right)\right), \]
+        where each $\MFp_{q,k,j}(u)$ is a polynomial of degree $\leq (k - 1)$.
+    \end{frame}
+
+    \begin{frame}{The Generating Function $A(u,z)$}
+        Define the formal power series
+        \[ A(u,z) := \sum_{F \in \MCM} z^{\Omega(F)} u^{\deg F} = \prod_{P \in \MCP} \left(1 - zu^{\deg P}\right)^{-1}. \]
+        We have $S_n(z) = [u^n]A(u,z)$.
+        Though $A(u,z)$ only converges for $\lvert u \rvert < \frac{1}{q}$, it can be continued to a larger region with a branch cut.
+    \end{frame}
+
+    \begin{frame}{An Analytic Continuation of $A(u,z)$}
+        Near $u = 0$, write
+        \[ A(u,z) = \MFZ(u)^z B(u,z) = (1 - qu)^{-z} B(u,z), \]
+        where
+        \[ B(u,z) := \prod_{P \in \MCP} \left(1 - zu^{\deg P}\right)^{-1} \left(1 - u^{\deg P}\right)^z. \]
+        As $w \to 0$, uniformly for $\lvert z \rvert \leq Z$,
+        \[ (1 - zw)^{-1}(1 - w)^z = 1 + O_Z\left(\lvert w \rvert^2\right). \]
+        The linear terms cancel, so for $\lvert z \rvert \leq Z < q$, $B(u,z)$ is holomorphic for
+        \[ \lvert u \rvert < \min\left(\frac{1}{\sqrt q},\frac{1}{Z}\right). \]
+    \end{frame}
+
+    \begin{frame}{Region of Convergence}
+        \begin{figure}[h!]
+            \begin{tikzpicture}
+                \draw[help lines,<->](-5,0) -- (5,0) coordinate (xaxis);
+                \draw[help lines,<->](0,-4) -- (0,4) coordinate (yaxis);
+                \draw (-5,0) node[above right] {$-\infty$};
+                \draw (5,0) node[above] {$+\infty$};
+                \draw (0,-4) node[above right] {$-i\infty$};
+                \draw (0,4) node[below right] {$+i\infty$};
+
+                \path[draw,dashed,line width=1](3.5,0) arc(0:360:3.5);
+                \path[draw,dashed,line width=1](1.5,0) arc(0:360:1.5);
+                \path[draw,dashed,line width=1](1.5,0) -- (5,0);
+                \filldraw (1.5,0) circle (2pt) node[above right]{$\frac{1}{q}$};
+                \filldraw (3.5,0) circle (2pt) node[above right]{$\frac{1}{\sqrt{q}}$};
+            \end{tikzpicture}
+        \end{figure}
+    \end{frame}
+    
+    \begin{frame}{The Contour of Integration $\MCC$}
+        \begin{figure}[h!]
+            \begin{tikzpicture}
+                \draw[help lines,<->](-5,0) -- (5,0) coordinate (xaxis);
+                \draw[help lines,<->](0,-4) -- (0,4) coordinate (yaxis);
+                \draw (-5,0) node[above right] {$-\infty$};
+                \draw (5,0) node[above] {$+\infty$};
+                \draw (0,-4) node[above right] {$-i\infty$};
+                \draw (0,4) node[below right] {$+i\infty$};
+
+                \path[draw,dashed,line width=1](3.5,0) arc(0:360:3.5);
+                \path[draw,line width=2,decoration={markings,mark=between positions 0.125 and 0.875 step 0.25 with {\arrow[line width=1pt]{>}}},postaction={decorate}](3,0) arc(0:360:3);
+                \path[draw,line width=2](2.5,0) -- (3,0);
+                \path[draw,line width=2,decoration={markings,mark=between positions 0.125 and 0.875 step 0.25 with {\arrow[line width=1pt]{>}}},postaction={decorate}](2.5,0) arc(360:0:1);
+                \path[draw,dashed,line width=1](1.5,0) -- (5,0);
+                \node[fill=white,inner sep=2pt] (upperbranch) at (0.4,2) {$\arg(1 - qu) = -\pi$};
+                \node[fill=white,inner sep=2pt] (lowerbranch) at (0.4,-2) {$\arg(1 - qu) = \pi$};
+                \draw[->,thin] (upperbranch.south east) -- (2.75,0.18);
+                \draw[->,thin] (lowerbranch.north east) -- (2.75,-0.18);
+                \filldraw (1.5,0) circle (2pt) node[above right]{$\frac{1}{q}$};
+                \filldraw (3.5,0) circle (2pt) node[above right]{$\frac{1}{\sqrt{q}}$};
+            \end{tikzpicture}
+        \end{figure}
+    \end{frame}
+    
+    \begin{frame}{Estimating the Integral}
+        By Cauchy's formula,
+        \[ S_n(z) = \frac{1}{2 \pi i} \int_\MCC \frac{(1 - qu)^{-z} B(u,z)}{u^{n + 1}} \ du. \]
+        \begin{itemize}
+            \item Define
+            \[ \MFb_j(z) := \frac{1}{j!} \left(\left. \frac{\partial^j}{\partial u^j} B(u,z) \right\rvert_{u = \frac{1}{q}}\right), \]
+            then approximate
+            \[ B(u,z) = \sum_{j = 0}^N \MFb_j(z) \left(u - \frac{1}{q}\right)^j + O_{N,q,Z}\left(\left(u - \frac{1}{q}\right)^{N + 1}\right). \]
+            \item Absorb the integral on the large circle into the error term, leaving the integral on the ``keyhole'' contour $\MCK$.
+        \end{itemize}
+    \end{frame}
+    
+    \begin{frame}{Change of Variables}
+        We obtain
+        \[ S_n(z) = \frac{1}{2 \pi i} \sum_{j = 0}^N \frac{(-1)^j \MFb_j(z)}{q^j} \int_\MCK \frac{(1 - qu)^{j - z}}{u^{n + 1}} \ du + \textrm{Error}. \]
+        Making the change of variables $v := n(1 - qu)$ and extending the resulting contour towards $-\infty$, we obtain
+        \begin{align*}
+            &\int_\MCK \frac{(1 - qu)^{j - z}}{u^{n + 1}} \ du \\
+            &\hspace{.5cm}= {\color{red}q^n n^{z - j - 1}} \int_\MCH v^{j - z} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv + \textrm{Error},
+        \end{align*}
+        where $\MCH$ is the Hankel contour (defined on the next slide).
+    \end{frame}
+    
+    \begin{frame}{The Hankel Contour $\MCH$}
+        \begin{figure}[h!]
+	        \begin{tikzpicture}
+                \draw[help lines,<->](-5,0) -- (5,0) coordinate (xaxis);
+    	            \draw[help lines,<->](0,-4) -- (0,4) coordinate (yaxis);
+                \draw (-5,0) node[above right] {$-\infty$};
+                \draw (5,0) node[above] {$+\infty$};
+                \draw (0,-4) node[above right] {$-i\infty$};
+                \draw (0,4) node[below right] {$+i\infty$};
+
+                \path[draw,line width=2,color=black,decoration={markings,mark=between positions 0.125 and 0.875 step 0.25 with {\arrow[line width=1pt]{>}}},postaction={decorate}](-1,0) arc(180:540:1);
+                \path[draw,line width=2,color=black](-1,0) -- (-5,0);
+                \node[fill=white,inner sep=2pt] (upperhankel) at (-3,1.2) {$\arg v = \pi$};
+                \node[fill=white,inner sep=2pt] (lowerhankel) at (-3,-1.2) {$\arg v = -\pi$};
+                \draw[->,thin] (upperhankel.south east) -- (-2.1,0.15);
+                \draw[->,thin] (lowerhankel.north east) -- (-2.1,-0.15);
+                \filldraw (-1,0) circle (2pt) node[above left]{$-1$};
+	        \end{tikzpicture}
+        \end{figure}
+    \end{frame}
+    
+    \begin{frame}{Integers vs. Polynomials}
+        At this point, we encounter a significant difference between the integer and the polynomial case.
+        \begin{itemize}
+            \item In the integer case, one must estimate
+            \[ \int_\MCH v^{j - z} e^v \ dv. \]
+            \item In the polynomial case, one must estimate
+            \[ \int_\MCH v^{j - z} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv. \]
+        \end{itemize}
+        While the first integral has a classical formula, we need some non-trivial combinatorics to estimate the second integral.
+    \end{frame}
+    
+    \begin{frame}{The Integral in the Integer Case}
+        Delange uses the classical formula
+        \[ \frac{1}{\Gamma(s)} = \frac{1}{2 \pi i} \int_\MCH v^{-s} e^v \ dv. \]
+        From this, he computes a sequence of functions $\MFd_j(z)$ involving expressions of the form $\Gamma(z - j)$ such that
+        \begin{align*}
+            S_x(z) &:= \sum_{1 \leq n \leq x} z^{\Omega(n)} \\
+            &= {\color{red}x (\log x)^{z - 1}} \left(\sum_{j = 0}^N \frac{\MFd_j(z)}{{\color{red}(\log x)^j}} + O_{N,Z}\left(\frac{1}{(\log x)^{N + 1}}\right)\right).
+        \end{align*}
+    \end{frame}
+    
+    \begin{frame}{The Integral in the Polynomial Case}
+        Define $c_{n,\ell}$ to be the $\ell$-th Maclaurin coefficient of
+        \[ \left(1 - \frac{v}{n}\right)^{-(n + 1)} e^{-v}. \]
+        Then we obtain
+        \[ \frac{1}{2 \pi i} \int_\MCH v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv = \sum_{\ell = 0}^{2N} \frac{c_{{\color{red}n},\ell}}{\Gamma(s - \ell)} + \textrm{Error}. \]
+        Define
+        \[ \MFb_{\ell,j} := \sum_{m = 0}^\ell \frac{(-1)^{\ell + m}}{\ell!} \binom{\ell}{m} \sigma_j(1,\dots,m), \]
+        where $\sigma_j$ is the elementary symmetric polynomial of degree $j$.
+        We can show that
+        \[ c_{n,\ell} = \sum_{j = 0}^\ell \frac{\MFb_{\ell,j}}{{\color{red}n}^j}, \qquad \MFb_{\ell,j} = 0 \quad (\ell > 2j). \]
+    \end{frame}
+    
+    \begin{frame}{The Integral in the Polynomial Case}
+        Define
+        \[ \MFa_j(s) := \sum_{\ell = j}^{2j} \frac{\MFb_{\ell,j}}{\Gamma(s - \ell)}. \]
+        Then by re-indexing the sums, we obtain
+        \[ \frac{1}{2 \pi i} \int_\MCH v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv = \sum_{j = 0}^N \frac{\MFa_j(s)}{{\color{red}n}^j} + \textrm{Error}. \]
+        In the end, we define
+        \[ \MFd_{q,j}(z) := \sum_{\ell = 0}^j \frac{(-1)^\ell}{q^\ell} \MFb_\ell(z) \MFa_{j - \ell}(z - \ell) \]
+        and obtain
+        \[ S_n(z) = {\color{red}q^n n^{z - 1}} \left(\sum_{j = 0}^N \frac{\MFd_{q,j}(z)}{{\color{red}n^j}} + O_{N,q,Z}\left(\frac{1}{n^{N + 1}}\right)\right). \]
+    \end{frame}
+    
+    \begin{frame}{Towards an Asymptotic Formula for $\pi_k(n)$}
+        For fixed $0 < Z < q$, let $n \geq 2$ and $1 \leq k \leq Z \log n$.
+        By Cauchy's formula,
+        \begin{align*}
+            \pi_k(n) &= \frac{1}{2 \pi i} \int_{\lvert z \rvert = \frac{k}{\log n}} \frac{S_n(z)}{z^{k + 1}} \ dz \\
+            &= \frac{q^n}{n} \sum_{j = 0}^N \frac{1}{2 \pi i} \frac{1}{n^j} \int_{\lvert z \rvert = \frac{k}{\log n}} \frac{\MFd_{q,j}(z) n^z}{z^{k + 1}} \ dz + \textrm{Error}.
+        \end{align*}
+        Again by Cauchy's formula,
+        \[ \frac{1}{2 \pi i} \int_{\lvert z \rvert = \frac{k}{\log n}} \frac{\MFd_{q,j}(z) n^z}{z^{k + 1}} \ dz = \frac{1}{k!} \frac{d^k}{dz^k} \left(\MFd_{q,j}(z) n^z\right) \Big\vert_{z = 0}. \]
+    \end{frame}
+    
+    \begin{frame}{An Asymptotic Formula for $\pi_k(n)$}
+        Recall that $\frac{d}{dz} n^z = (\log n) n^z$.
+        Using the product rule repeatedly, we obtain
+        \[ \frac{1}{k!} \frac{d^k}{dz^k} \left(\MFd_{q,j}(z) n^z\right) \Big\vert_{z = 0} = \MFp_{q,k,j}(\log n) \]
+        for some polynomial $\MFp_{q,k,j}(u)$ of degree at most $k$.
+        \vspace{\baselineskip}
+        
+        Actually, one can show that $\MFd_{q,j}(0) = 0$, which implies that $\MFp_{q,k,j}(u)$ has degree at most $(k - 1)$.
+        In the end, we obtain, uniformly in this range,
+        \begin{align*}
+            \pi_k(n) &= \Big\lvert \{F \in \MCM_n : \Omega(F) = k\} \Big\rvert \\
+            &= \frac{q^n}{n} \left(\sum_{j = 0}^N \frac{\MFp_{q,k,j}(\log n)}{n^j} + O_{N,q,Z}\left(\frac{(\log n)^k}{n^{N + 1}}\right)\right).
+        \end{align*}
+    \end{frame}
+    
+    \begin{frame}{Generalizations}
+        For $M \in \MCM$ and $R \in \FF_q[t]$ such that $(M,R) = 1$, define
+        \[ \pi_k(M,R,n) := \Big\lvert \{F \in \MCM_n : \Omega(F) = k \ \textrm{and} \ F \equiv R \pmod*{M}\} \Big\rvert. \]
+        We can use Cauchy's formula to extract this quantity from
+        \[ S_n(M,R,z) := \sum_{\substack{F \in \MCM_n \\ F \equiv R \pmod*{M}}} z^{\Omega(F)} = \sum_{k = 1}^\infty \pi_k(M,R,n) z^k. \]
+        We can use polynomial Dirichlet characters to obtain an asymptotic formula for $S_n(M,R,z)$.
+    \end{frame}
+    
+    \begin{frame}{Generalizations}
+        For a given $M \in \MCM$, a Dirichlet character mod $M$ is a function $\chi : \MCM \to \CC$ satisfying the following conditions:
+        \begin{itemize}
+            \item $\chi(F) = \chi(G)$ if $F \equiv G \pmod*{M}$.
+            \item $\chi(FG) = \chi(F)\chi(G)$, and
+            \item $\chi(F) \neq 0$ iff $(F,M) = 1$.
+        \end{itemize}
+        The principal character $\chi_0$ is the character which maps $F$ to $1$ if $(F,M) = 1$ and to $0$ otherwise.
+        We have the formula
+        \[ \sum_\chi \overline{\chi(R)} \chi(F) = \begin{cases} \varphi(M), & \textrm{if} \ F \equiv R \pmod*{M}, \ \textrm{or} \\ 0, & \textrm{otherwise,} \end{cases} \]
+        where $\varphi(M)$ is the number of invertible residues mod $M$.
+    \end{frame}
+    
+    \begin{frame}{Generalizations}
+        Define
+        \[ \MFa_\chi(u,z) := \sum_{n = 0}^\infty \left(\sum_{F \in \MCM_n} \chi(F) z^{\Omega(F)}\right). \]
+        Using Cauchy's formula, we extract
+        \[ S_n(\chi,z) := \sum_{F \in \MCM_n} \chi(F) z^{\Omega(F)} \]
+        from $\MFa_\chi(u,z)$.
+        Finally, we compute
+        \[ S_n(M,R,z) = \frac{1}{\varphi(M)} \sum_\chi \overline{\chi(R)}S_n(\chi,z) \]
+        and proceed as before.
+    \end{frame}
+    
+    \begin{frame}{The End}
+        \begin{center}Thank you!\end{center}
+    \end{frame}
+    
+\end{document}
