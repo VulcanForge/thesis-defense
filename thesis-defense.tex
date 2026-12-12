@@ -44,7 +44,8 @@
             \MFS_x(z) &:= \sum_{1 \leq m \leq x} z^{\Omega(m)} = 1 + \sum_{k = 1}^\infty \MFW_k(x) z^k.
         \end{align*}
     \end{definition}
-    \begin{itemize}
+    \pause
+    \begin{itemize}[<+->]
         \item \textbf{Landau (1909).} For $k \geq 1$, $\displaystyle \MFW_k(x) \sim \frac{x (\log\log x)^{k - 1}}{(k - 1)! \log x} \quad (x \to \infty)$.
         \item \textbf{Selberg (1954).} Estimated $\MFS_x(z)$ and consequently $\MFW_k(x)$ with explicit error terms for $\lvert z \rvert < 2$ and $1 \leq k < 2 \log \log x$.
         \item \textbf{Delange (1971).} Estimated $\MFS_x(z)$ and consequently $\MFW_k(x)$ via asymptotic series for $\lvert z \rvert < 2$ and $1 \leq k < 2 \log \log x$.
@@ -100,8 +101,8 @@
             \MFS_n(z) &:= \sum_{F \in \MCM_n} z^{\Omega(F)} = 1 + \sum_{k = 1}^\infty \MFW_k(n) z^k.
         \end{align*}
     \end{definition}
-    
-    \begin{itemize}
+    \pause
+    \begin{itemize}[<+->]
         \item \textbf{Car (1982).} For $k \geq 1$, $\displaystyle \MFW_k(n) \sim \frac{q^n (\log n)^{k - 1}}{(k - 1)! n}$.
         \item \textbf{Warlimont (1993)/Datta (2023).} Estimated $\MFS_n(z)$ and consequently $\MFW_k(n)$ with explicit error terms for $\lvert z \rvert < q$ and $1 \leq k < q \log \log x$.
     \end{itemize}
@@ -115,7 +116,7 @@
         \[ \MFS_n(z) = q^n n^{z - 1} \left(\sum_{j = 0}^N \frac{\MFd_j(z)}{n^j} + O_{N,q}\left(\frac{1}{n^{N + 1}}\right)\right) \]
         for a certain sequence of functions $\MFd_j(z)$ holomorphic where $\lvert z \rvert < q$.
     \end{theorem}
-    
+    \pause
     This result improves slightly on a paper by Das, Kuo, Liu, and S. (2026) where the $\MFd_j(z)$ were replaced by $\MFc_j(n,z)$.
     The new removal of the $n$-dependence is combinatorial and has no parallel in Delange's work in $\ZZ$.
     
@@ -203,7 +204,7 @@
     This integral appears naturally in Selberg's and Delange's work in $\ZZ$.
     In $\Fqt$, the integral which appears is instead
     \[ \frac{1}{2 \pi i} \int_{\MCH} v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv. \]
-    
+    \pause
     \begin{theorem}
         For $N \geq 0$ and $Z > 0$, uniformly for $n \geq \max(1,Z) + 1$ and $\lvert s \rvert \leq Z$,
         \[ \frac{1}{2 \pi i} \int_{\MCH} v^{-s} \left(1 - \frac{v}{n}\right)^{-(n + 1)} \ dv = \sum_{j = 0}^N \frac{\MFa_j(s)}{n^j} + O_{N,Z}\left(\frac{1}{n^{N + 1}}\right) \]
@@ -218,7 +219,7 @@
         \[ \MFW_k(n) = \frac{q^n}{n} \left(\sum_{j = 0}^N \frac{\MFp_{k,j}(\log n)}{n^j} + O_{N,q}\left(\frac{(\log n)^k}{k! n^{N + 1}}\right)\right) \]
         for a certain sequence of polynomials $\MFp_{k,j}(z)$ of degree $\leq (k - 1)$.
     \end{theorem}
-    
+    \pause
     The theorem is proved by applying Cauchy's integral formula term by term to
     \[ \MFS_n(z) = q^n n^{z - 1} \left(\sum_{j = 0}^N \frac{\MFd_j(z)}{n^j} + O_{N,q}\left(\frac{1}{n^{N + 1}}\right)\right). \]
 \end{frame}
@@ -226,6 +227,7 @@
 \begin{frame}{Generalizations}
     Let $B \in \MCM$ and $0 \leq \ell \leq n$.
     The polynomials in $\MCM$ can be partitioned into equivalence classes according to their remainder mod $B$ and their leading $(\ell + 1)$ coefficients (the leading coefficient is always $1$).
+    \pause
     \begin{definition}
         A Hayes character mod $B$ of $\ell$ coefficients is a function $\chi : \MCM \to \CC$ satisfying
 	    \begin{itemize}
@@ -234,6 +236,7 @@
 		    \item $\chi(F) \neq 0$ if and only if $(B,F) = 1$.
 		\end{itemize}
     \end{definition}
+    \pause
     \begin{definition}
         Let $M \in \MCM_n$.
         The generalized arithmetic progression (GAP) of $\ell$ coefficients mod $B$ for $M$ is
@@ -243,7 +246,7 @@
 
 \begin{frame}{Generalizations}
     For $\ord B + \ell + 1$ smaller than a certain multiple $\delta n$ of $n$, we perform the following computations:
-    \begin{itemize}
+    \begin{itemize}[<+->]
         \item We compute an estimate for $\displaystyle \sum_{F \in \MCM_n} \chi(F) z^{\Omega(F)}$.
         \item Let $\varphi(B)$ denote the number of invertible residues mod $B$.
         Using
@@ -260,7 +263,12 @@
     \[ e(\alpha) = \exp\left(\frac{2 \pi i}{p} \tr\left(\alpha_{-1}\right)\right). \]
     For the last few applications, we require an estimate, for $\lvert z \rvert \leq 1$, of
     \[ \sum_{F \in \MCM_n} e(F \alpha) z^{\Omega(F)}. \]
-    By Kubota's analogue of Dirichlet's approximation theorem, there exist $A \in \Fqt$ and $B \in \MCM$ such that $(A,B) = 1$, $\lvert B \rvert \leq q^n$, and $\lvert \alpha - A/B \rvert < q^{-n} \lvert B \rvert^{-1}$.
+    By Kubota's analogue of Dirichlet's approximation theorem, there exist $A \in \Fqt$ and $B \in \MCM$ such that
+    \begin{itemize}
+        \item $(A,B) = 1$,
+        \item $\lvert B \rvert \leq q^n$, and
+        \item $\displaystyle \left\lvert \alpha - \frac{A}{B} \right\rvert < \frac{1}{q^n \lvert B \rvert}$.
+    \end{itemize}
     If $\ord B < \delta n$, we use the previous estimates for the sum on GAPs.
     Else, we apply a new $\K$-analogue of a theorem of Montgomery-Vaughan about multiplicative functions.
 \end{frame}
@@ -284,12 +292,12 @@
 \begin{frame}{Application: An $\Fqt$-Analogue of a Result of Rivat, S\'ark\"ozy, and Stewart}
     For sets $\MCA,\MCB$ of polynomials of degree $<n$ and $b,r \in \ZZ$ with $b \geq 2$, define
     \[ \MCS := \{(A,B) \in \MCA \times \MCB : A + B \neq 0 \ \textrm{and} \ \Omega(A + B) \equiv r \pmod*{b}\}. \]
-    
+    \pause
     \begin{theorem}
         Uniformly for $b,n,r$, with $\MFE(b) = \min\left(1,1 - \cos(2\pi/b)\right)$,
         \[ \lvert \MCS \rvert = \frac{\lvert \MCA \rvert \lvert \MCB \rvert}{b} + O_q\left(\frac{q^n \left(\lvert \MCA \rvert \lvert \MCB \rvert\right)^{\frac{1}{2}}}{n^{\MFE(b)}}\right). \]
     \end{theorem}
-    
+    \pause
     Proof idea: using the normalized Haar measure on $\K$,
     \[ \lvert \MCS \rvert = \int_{\lvert \alpha \rvert < 1} \sum_{A \in \MCA} \sum_{B \in \MCB} \sum_{\substack{F \in \MCF_{<n}^* \\ \Omega(F) \equiv r \pmod*{b}}} e((A + B - F) \alpha) \ d\alpha. \]
     Apply the Fourier series estimates from before after transformations.
@@ -299,12 +307,19 @@
     \begin{definition}
         For $\alpha = \sum_{-\infty < j \leq n} \alpha_j t^j$, define $\lfloor \alpha \rfloor = \sum_{0 \leq j \leq n} \alpha_j t^j$.
     \end{definition}
+    \pause
     \begin{theorem}
         For $\alpha \in \K^*$ and $\beta \in \K$, we have
         \[ \sum_{\substack{\ord F < n \\ \lfloor F \alpha + \beta \rfloor \neq 0}} (-1)^{\Omega(\lfloor F \alpha + \beta \rfloor)} \ll_{q,\alpha,\beta} \frac{q^n}{n}. \]
     \end{theorem}
-    
+    \pause
     Proof idea: express $\{\lfloor F \alpha + \beta \rfloor : \ord F < n\}$ as a sumset and apply the theorem from the last slide with $b = 2$.
+\end{frame}
+
+\begin{frame}{The End}
+    \begin{center}
+        Thank you!
+    \end{center}
 \end{frame}
 
 \end{document}

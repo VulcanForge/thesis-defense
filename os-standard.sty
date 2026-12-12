@@ -1,0 +1,39 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{os-standard}
+
+\RequirePackage{amsmath}
+\RequirePackage{amsfonts}
+\RequirePackage{amssymb}
+\RequirePackage{amsthm}
+\RequirePackage{mathrsfs}
+\RequirePackage{xcolor}
+
+\newcommand\DEFINEALPHABETLOOP[3]{
+	\ifx\relax#3\expandafter\@gobble\else\expandafter\@firstofone\fi
+	{\expandafter\newcommand\expandafter*\csname#1#3\endcsname{#2{#3}}
+	\DEFINEALPHABETLOOP{#1}{#2}}
+}
+\newcommand\Definealphabet[2]{%
+	\DEFINEALPHABETLOOP{#1}{#2}abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\relax
+}
+
+\Definealphabet{MB}{\mathbb}
+\Definealphabet{MC}{\mathcal}
+\Definealphabet{MS}{\mathscr}
+\Definealphabet{MF}{\mathfrak}
+\Definealphabet{BF}{\mathbf}
+
+%blackboard fonts
+\newcommand\CC{\mathbb{C}}
+\newcommand\DD{\mathbb{D}}
+\newcommand\EE{\mathbb{E}}
+\newcommand\FF{\mathbb{F}}
+\newcommand\HH{\mathbb{H}}
+\newcommand\kk{\Bbbk}
+\newcommand\KK{\mathbb{K}}
+\newcommand\NN{\mathbb{N}}
+\newcommand\PP{\mathbb{P}}
+\newcommand\QQ{\mathbb{Q}}
+\newcommand\RR{\mathbb{R}}
+\newcommand\TT{\mathbb{T}}
+\newcommand\ZZ{\mathbb{Z}}
